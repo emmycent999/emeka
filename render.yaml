@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: veritas-lab-fee
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      # Values are entered in the Render dashboard, never stored in the repo.
+      - key: PAYSTACK_PUBLIC_KEY
+        sync: false
+      - key: PAYSTACK_SECRET_KEY
+        sync: false
